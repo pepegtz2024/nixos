@@ -2,16 +2,18 @@
 environment.systemPackages = with pkgs; [
 distrobox
 podman-compose
-gearlever
 git
 clamtk
 ffmpeg-full
 yt-dlp
+gnome-disk-utility
+python3
+_7zip-zstd
+btrbk
 ];
+programs.kdeconnect.enable = true;
 services.flatpak.packages = [
-"app.zen_browser.zen"
-"io.github.ungoogled_software.ungoogled_chromium"
-"org.gnome.World.PikaBackup"
+"com.vivaldi.Vivaldi"
 "com.ranfdev.DistroShelf"
 "com.vysp3r.ProtonPlus"
 "org.musicbrainz.Picard"

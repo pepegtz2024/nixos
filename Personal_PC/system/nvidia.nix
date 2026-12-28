@@ -1,7 +1,7 @@
 { config, lib, pkgs, ... }:
 let
-intelBusId = "PCI:0:2:0"; #Usar solo si la CPU es intel
-nvidiaBusId = "PCI:1:0:0";
+intelBusId = "PCI:0@0:2:0"; #Usar solo si la CPU es intel
+nvidiaBusId = "PCI:1@0:0:0";
 amdBusId = ""; #Usar solo si la CPU es amd
 in
 {
