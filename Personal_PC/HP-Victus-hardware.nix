@@ -8,40 +8,94 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "xhci_pci" "vmd" "nvme" "uas" "sd_mod" "sdhci_pci" ];
+  boot.initrd.availableKernelModules = [ "xhci_pci" "vmd" "nvme" "usb_storage" "sd_mod" "sdhci_pci" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/mapper/luks-ad889244-70f2-4e51-86db-2b744ac9342c";
+    { device = "/dev/mapper/luks-74f05c5c-6d33-44e4-988a-433763748d34";
       fsType = "btrfs";
-      options = [ "subvol=@" "compress-force=zstd" ];
+      options = [ "compress=zstd" ];
     };
 
-  boot.initrd.luks.devices."luks-ad889244-70f2-4e51-86db-2b744ac9342c".device = "/dev/disk/by-uuid/ad889244-70f2-4e51-86db-2b744ac9342c";
-  boot.initrd.luks.devices."luks-94279658-6528-49c0-8bfa-4a7aff566b66".device = "/dev/disk/by-uuid/94279658-6528-49c0-8bfa-4a7aff566b66";
+  boot.initrd.luks.devices."luks-74f05c5c-6d33-44e4-988a-433763748d34".device = "/dev/disk/by-uuid/74f05c5c-6d33-44e4-988a-433763748d34";
+  
+  boot.initrd.luks.devices."luks-ff1957db-c57c-401e-b34d-8a5029debcbc".device = "/dev/disk/by-uuid/ff1957db-c57c-401e-b34d-8a5029debcbc";
 
   fileSystems."/home" =
-    { device = "/dev/mapper/luks-ad889244-70f2-4e51-86db-2b744ac9342c";
+    { device = "/dev/mapper/luks-74f05c5c-6d33-44e4-988a-433763748d34";
       fsType = "btrfs";
-      options = [ "subvol=@home" "compress-force=zstd" ];
+      options = [ "subvol=home" "compress=zstd"  ];
+    };
+
+  fileSystems."/nix" =
+    { device = "/dev/mapper/luks-74f05c5c-6d33-44e4-988a-433763748d34";
+      fsType = "btrfs";
+      options = [ "subvol=nix" "compress=zstd"  ];
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/698D-F82C";
+    { device = "/dev/disk/by-uuid/F2C5-FD56";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
-
-    fileSystems."/home/pepegtz2024/Games" =
-    { device = "/dev/mapper/luks-94279658-6528-49c0-8bfa-4a7aff566b66";
+    
+    fileSystems."/home/pepegtz2024/.backup/KIOXIA" =
+    { device = "/dev/mapper/luks-74f05c5c-6d33-44e4-988a-433763748d34";
       fsType = "btrfs";
-      options = [ "compress-force=zstd" "nofail" "nosuid" "nodev" ];
-    };
+      options = [ "subvol=.backup" "compress=zstd"  ];
+      };
+    
+  fileSystems."/home/pepegtz2024/Games" = {
+    device = "/dev/disk/by-uuid/d31d8df0-1718-4399-b7a8-5a23035ba8ca";
+    fsType = "btrfs";
+    options = [ "subvol=Games" "compress=zstd"  ];
+  };
+  
+  fileSystems."/home/pepegtz2024/Documentos" = {
+    device = "/dev/disk/by-uuid/d31d8df0-1718-4399-b7a8-5a23035ba8ca";
+    fsType = "btrfs";
+    options = [ "subvol=Documentos" "compress=zstd"  ];
+  };
+  
+  fileSystems."/home/pepegtz2024/Música" = {
+    device = "/dev/disk/by-uuid/d31d8df0-1718-4399-b7a8-5a23035ba8ca";
+    fsType = "btrfs";
+    options = [ "subvol=Música" "compress=zstd"  ];
+  };
+  
+  fileSystems."/home/pepegtz2024/Vídeos" = {
+    device = "/dev/disk/by-uuid/d31d8df0-1718-4399-b7a8-5a23035ba8ca";
+    fsType = "btrfs";
+    options = [ "subvol=Vídeos" "compress=zstd"  ];
+  };
+  
+  fileSystems."/home/pepegtz2024/.local/share/Steam" = {
+    device = "/dev/disk/by-uuid/d31d8df0-1718-4399-b7a8-5a23035ba8ca";
+    fsType = "btrfs";
+    options = [ "subvol=Steam" "compress=zstd"  ];
+  };
+  
+  fileSystems."/home/pepegtz2024/.local/share/Steam/steamapps/compatdata" = {
+    device = "/dev/disk/by-uuid/d31d8df0-1718-4399-b7a8-5a23035ba8ca";
+    fsType = "btrfs";
+    options = [ "subvol=Steam-compatdata" "compress=zstd"  ];
+  };
+  
+  fileSystems."/home/pepegtz2024/.backup/WD-Green" = {
+    device = "/dev/disk/by-uuid/d31d8df0-1718-4399-b7a8-5a23035ba8ca";
+    fsType = "btrfs";
+    options = [ "subvol=.backup" "compress=zstd"  ];
+  };
 
   swapDevices = [ ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+  services.btrfs.autoScrub = {
+    enable = true;
+    interval = "monthly";
+    fileSystems = ["/" "/home/pepegtz2024/Games"];
+  };
 }

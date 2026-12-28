@@ -1,14 +1,13 @@
 { pkgs, ... }: {
 programs.steam.enable = true;
 hardware.steam-hardware.enable = true;
+cachyos-eac.enable = true;
+services.epic-eac.enable = true;
+i18n.extraLocales = [ "ja_JP.UTF-8/UTF-8" ];
 environment.systemPackages = with pkgs; [
 discord
-adwaita-icon-theme
 mcpelauncher-ui-qt
-protontricks
 heroic
-retroarch-full
-ryubing
 ];
 services.flatpak.packages = [
 "com.yacreader.YACReader"
@@ -25,5 +24,8 @@ services.flatpak.packages = [
 "io.github.hedge_dev.hedgemodmanager"
 "com.moulberry.PandoraLauncher"
 "com.steamgriddb.steam-rom-manager"
+];
+fonts.packages = with pkgs; [
+monocraft
 ];
 }

@@ -1,6 +1,6 @@
 { config,  pkgs,  ... }:
 let
-stateVersion = "25.11";
+stateVersion = "26.11";
 in
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
@@ -30,12 +30,13 @@ in
 	#./system/gnome-extensions.nix
 	./system/firewall.nix
 	./system/waydroid.nix
-	./system/lanzaboote.nix
+	#./system/lanzaboote.nix
 	./system/garbage-collector.nix
 	./system/flatpak.nix
 	./system/podman.nix
 	./system/hardware-acceleration.nix
 	./system/clamav.nix
+	./system/apps/appimage.nix
     ];
 
   nixpkgs.config.allowUnfree = true;
